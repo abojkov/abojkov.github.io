@@ -1,22 +1,26 @@
 // Christmas design, revert this whole commit in February 2027
+// Also revert this commit
 (() => {
   const snow = document.querySelector('.christmas-snow');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   if (!snow || reducedMotion.matches) return;
 
-  const flakeCount = 32;
+  const flakeCount = 56;
   const flakes = document.createDocumentFragment();
 
   for (let i = 0; i < flakeCount; i += 1) {
     const flake = document.createElement('span');
     flake.className = 'christmas-snowflake';
     flake.style.setProperty('--flake-left', `${Math.random() * 100}vw`);
-    flake.style.setProperty('--flake-size', `${2 + Math.random() * 4}px`);
-    flake.style.setProperty('--fall-duration', `${12 + Math.random() * 14}s`);
-    flake.style.setProperty('--fall-delay', `${-Math.random() * 26}s`);
-    flake.style.setProperty('--flake-drift', `${-35 + Math.random() * 70}px`);
-    flake.style.setProperty('--flake-opacity', `${0.25 + Math.random() * 0.45}`);
+    flake.style.setProperty('--flake-size', `${3 + Math.random() * 4}px`);
+    flake.style.setProperty('--fall-duration', `${14 + Math.random() * 19}s`);
+    flake.style.setProperty('--fall-delay', `${-Math.random() * 32}s`);
+    flake.style.setProperty('--flake-drift', `${-55 + Math.random() * 110}px`);
+    flake.style.setProperty('--flake-sway', `${8 + Math.random() * 24}px`);
+    flake.style.setProperty('--flake-opacity', `${0.28 + Math.random() * 0.55}`);
+    flake.style.setProperty('--flake-blur', `${Math.random() * 1.1}px`);
+    flake.style.setProperty('--flake-glow', `${1 + Math.random() * 3}px`);
     flakes.appendChild(flake);
   }
 

@@ -8,7 +8,7 @@
 
 .christmas-snowflake {
   animation: christmas-fall var(--fall-duration) linear var(--fall-delay) infinite;
-  background: rgba(255, 255, 255, .85);
+  background: rgba(255, 255, 255, .92);
   border-radius: 50%;
   height: var(--flake-size);
   left: var(--flake-left);
@@ -16,6 +16,8 @@
   position: absolute;
   top: -12px;
   width: var(--flake-size);
+  filter: blur(var(--flake-blur));
+  box-shadow: 0 0 var(--flake-glow) rgba(255, 255, 255, .45);
   will-change: transform, opacity;
 }
 
@@ -29,8 +31,17 @@
     opacity: var(--flake-opacity);
   }
 
+  32% {
+    transform: translate3d(calc(var(--flake-drift) * .24 + var(--flake-sway)), 34vh, 0);
+  }
+
+  64% {
+    transform: translate3d(calc(var(--flake-drift) * .58 - var(--flake-sway)), 68vh, 0);
+  }
+
   90% {
     opacity: var(--flake-opacity);
+    transform: translate3d(calc(var(--flake-drift) * .82 + var(--flake-sway) * .4), 95vh, 0);
   }
 
   100% {
