@@ -29,4 +29,19 @@
   }
 
   snow.appendChild(flakes);
+
+  const updateFlakeColors = () => {
+    snow.querySelectorAll('.christmas-snowflake').forEach((flake) => {
+      const bounds = flake.getBoundingClientRect();
+      const x = bounds.left + bounds.width / 2;
+      const y = bounds.top + bounds.height / 2;
+      const surface = document.elementFromPoint(x, y)?.closest('section, footer');
+      const isDarkSurface = surface?.classList.contains('modern-hero')
+        || surface?.classList.contains('site-footer');
+      flake.style.color = isDarkSurface ? '#fff' : '#2f75bd';
+    });
+  };
+
+  updateFlakeColors();
+  window.setInterval(updateFlakeColors, 350);
 })();
