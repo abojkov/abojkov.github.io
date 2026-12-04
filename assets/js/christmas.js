@@ -6,14 +6,18 @@
 
   if (!snow || reducedMotion.matches) return;
 
-  const flakeCount = 56;
+  // Keep the number of animated layers low on phones, where each flake adds
+  // compositing work while the page is scrolling.
+  const isMobile = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+  const flakeCount = isMobile ? 20 : 56;
   const flakes = document.createDocumentFragment();
 
   for (let i = 0; i < flakeCount; i += 1) {
     const flake = document.createElement('span');
     flake.className = 'christmas-snowflake';
+    flake.textContent = '❄';
     flake.style.setProperty('--flake-left', `${Math.random() * 100}vw`);
-    flake.style.setProperty('--flake-size', `${3 + Math.random() * 4}px`);
+    flake.style.setProperty('--flake-size', `${12 + Math.random() * 8}px`);
     flake.style.setProperty('--fall-duration', `${14 + Math.random() * 19}s`);
     flake.style.setProperty('--fall-delay', `${-Math.random() * 32}s`);
     flake.style.setProperty('--flake-drift', `${-55 + Math.random() * 110}px`);

@@ -8,17 +8,24 @@
 
 .christmas-snowflake {
   animation: christmas-fall var(--fall-duration) linear var(--fall-delay) infinite;
-  background: rgba(255, 255, 255, .92);
-  border-radius: 50%;
-  height: var(--flake-size);
+  color: rgba(255, 255, 255, .92);
+  font-family: Arial, sans-serif;
+  font-size: var(--flake-size);
   left: var(--flake-left);
+  line-height: 1;
   opacity: 0;
   position: absolute;
   top: -12px;
-  width: var(--flake-size);
   filter: blur(var(--flake-blur));
-  box-shadow: 0 0 var(--flake-glow) rgba(255, 255, 255, .45);
+  text-shadow: 0 0 var(--flake-glow) rgba(255, 255, 255, .45);
   will-change: transform, opacity;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .christmas-snowflake {
+    filter: none;
+    box-shadow: none;
+  }
 }
 
 @keyframes christmas-fall {
