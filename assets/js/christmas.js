@@ -17,7 +17,8 @@
     flake.className = 'christmas-snowflake';
     flake.textContent = '❄';
     flake.style.setProperty('--flake-left', `${Math.random() * 100}vw`);
-    flake.style.setProperty('--flake-size', `${12 + Math.random() * 8}px`);
+    const flakeSize = isMobile ? 8 + Math.random() * 5 : 12 + Math.random() * 8;
+    flake.style.setProperty('--flake-size', `${flakeSize}px`);
     flake.style.setProperty('--fall-duration', `${14 + Math.random() * 19}s`);
     flake.style.setProperty('--fall-delay', `${-Math.random() * 32}s`);
     flake.style.setProperty('--flake-drift', `${-55 + Math.random() * 110}px`);
